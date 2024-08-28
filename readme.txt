@@ -113,3 +113,6 @@ Tested up to wordpress: 6.2
 
 = 4.7.4
 * It is currently under maintenance! showroom and contact
+
+= 4.7.5
+* hide css - js custome
