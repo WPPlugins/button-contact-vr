@@ -4,7 +4,7 @@ Buy plugin: https://buttonizer.io
 Tags: live chat, chat, chatbot, AI chat, whatsapp
 Requires at least: 4.7
 Tested up to: 6.9
-Stable tag: 5.0.5
+Stable tag: 5.0.6
 Requires PHP: 7.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -444,3 +444,6 @@ Tested up to wordpress: 6.2
 
 = 5.0.5 - February 16, 2026 =
 * Minor improvements
+
+= 5.0.6 - March 02, 2026 =
+* Bug fixes
