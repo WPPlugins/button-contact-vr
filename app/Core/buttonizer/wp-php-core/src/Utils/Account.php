@@ -1,17 +1,19 @@
 <?php
-/*
- * SOFTWARE LICENSE INFORMATION
+/**
+ * Account data management.
  *
- * Copyright (c) 2017 Buttonizer, all rights reserved.
+ * Stores and retrieves Buttonizer account information (user, site, plan)
+ * from wp_options using the plugin name prefix.
  *
- * This file is part of Buttonizer
+ * @package BZContactButton\Core\Utils
  *
- * For detailed information regarding to the licensing of
- * this software, please review the license.txt or visit:
- * https://buttonizer.pro/license/
+ * @license proprietary
+ * Modified by buttonizer on 18-June-2026 using {@see https://github.com/BrianHenryIE/strauss}.
  */
 
-namespace BZContactButton\Utils;
+namespace BZContactButton\Core\Utils;
+
+use BZContactButton\Core\PluginConfig;
 
 class Account
 {
@@ -24,8 +26,10 @@ class Account
      */
     private static function initialize()
     {
+        $name = PluginConfig::name();
+
         // Register options
-        register_setting(BZ_CONTACT_BUTTON_NAME, BZ_CONTACT_BUTTON_NAME . "_account", [
+        register_setting($name, $name . "_account", [
             'type' => 'array',
             'sanitize_callback' => function ($value) {
                 return is_array($value) ? $value : [];
@@ -33,7 +37,7 @@ class Account
         ]);
 
         // Load settings
-        self::$data = get_option(BZ_CONTACT_BUTTON_NAME . "_account", []);
+        self::$data = get_option($name . "_account", []);
     }
 
     /**
@@ -55,9 +59,9 @@ class Account
      * Get an account setting
      *
      * @param string $key Account data key
-     * @param any $default Default setting value
+     * @param mixed $default Default setting value
      *
-     * @return any
+     * @return mixed
      */
     public static function getSetting(string $key, $default = null)
     {
@@ -106,7 +110,7 @@ class Account
         ];
 
         // Save account data
-        update_option(BZ_CONTACT_BUTTON_NAME . '_account', self::$data);
+        update_option(PluginConfig::name() . '_account', self::$data);
 
         return true;
     }
@@ -118,6 +122,7 @@ class Account
     {
         self::$data = [];
 
-        update_option(BZ_CONTACT_BUTTON_NAME . '_account', self::$data);
+        update_option(PluginConfig::name() . '_account', self::$data);
     }
 }
+

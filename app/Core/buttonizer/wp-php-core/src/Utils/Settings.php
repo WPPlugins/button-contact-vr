@@ -1,17 +1,19 @@
 <?php
-/*
- * SOFTWARE LICENSE INFORMATION
+/**
+ * Plugin settings management.
  *
- * Copyright (c) 2017 Buttonizer, all rights reserved.
+ * Reads and writes settings from wp_options using the plugin name prefix
+ * provided by PluginConfig.
  *
- * This file is part of Buttonizer
+ * @package BZContactButton\Core\Utils
  *
- * For detailed information regarding to the licensing of
- * this software, please review the license.txt or visit:
- * https://buttonizer.pro/license/
+ * @license proprietary
+ * Modified by buttonizer on 18-June-2026 using {@see https://github.com/BrianHenryIE/strauss}.
  */
 
-namespace BZContactButton\Utils;
+namespace BZContactButton\Core\Utils;
+
+use BZContactButton\Core\PluginConfig;
 
 class Settings
 {
@@ -25,8 +27,10 @@ class Settings
      */
     private static function initialize()
     {
+        $name = PluginConfig::name();
+
         // Register options
-        register_setting(BZ_CONTACT_BUTTON_NAME, BZ_CONTACT_BUTTON_NAME . "_settings", [
+        register_setting($name, $name . "_settings", [
             'type' => 'array',
             'sanitize_callback' => function ($value) {
                 return is_array($value) ? $value : [];
@@ -34,7 +38,7 @@ class Settings
         ]);
 
         // Load settings
-        self::$settings = get_option(BZ_CONTACT_BUTTON_NAME . "_settings", []);
+        self::$settings = get_option($name . "_settings", []);
     }
 
     /**
@@ -66,9 +70,9 @@ class Settings
      * Get a setting
      *
      * @param string $key Setting key
-     * @param any $default Default setting value
+     * @param mixed $default Default setting value
      *
-     * @return any
+     * @return mixed
      */
     public static function getSetting(string $key, $default = null)
     {
@@ -155,8 +159,9 @@ class Settings
         }
 
         // Save setting
-        update_option(BZ_CONTACT_BUTTON_NAME . '_settings', self::$settings);
+        update_option(PluginConfig::name() . '_settings', self::$settings);
 
         return true;
     }
 }
+

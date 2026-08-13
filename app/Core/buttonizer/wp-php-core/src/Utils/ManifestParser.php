@@ -1,6 +1,11 @@
 <?php
 
 /**
+ * Vite manifest parser.
+ *
+ * Reads a Vite-generated manifest.json and resolves entrypoints,
+ * imports and stylesheets with their hashed URLs.
+ *
  * Copyright 2022 Jan T. Sott
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
@@ -22,9 +27,13 @@
  * DEALINGS IN THE SOFTWARE.
  *
  * Original file: https://github.com/idleberg/php-vite-manifest
+ *
+ * @package BZContactButton\Core\Utils
+ *
+ * Modified by buttonizer on 18-June-2026 using {@see https://github.com/BrianHenryIE/strauss}.
  */
 
-namespace BZContactButton\Utils;
+namespace BZContactButton\Core\Utils;
 
 class ManifestParser
 {
@@ -87,13 +96,17 @@ class ManifestParser
      */
     public function getImports(string $entrypoint, bool $hash = true): array
     {
+        if (!isset($this->manifest[$entrypoint]["imports"])) {
+            return [];
+        }
+
         return array_filter(
-            array_map(function ($import, $hash) {
+            array_map(function ($import) use ($hash) {
                 return isset($this->manifest[$import]["file"]) ? [
                     "hash" => $hash ? $this->getFileHash($this->manifest[$import]["file"]) : null,
                     "url"  => $this->getPath($this->manifest[$import]["file"])
                 ] : [];
-            }, $this->manifest[$entrypoint]["imports"], [$hash])
+            }, $this->manifest[$entrypoint]["imports"])
         );
     }
 
@@ -106,14 +119,33 @@ class ManifestParser
      */
     public function getStyles(string $entrypoint, bool $hash = true): array
     {
-        return array_filter(
-            array_map(function ($style, $hash) {
-                return isset($style) ? [
+        $styles = [];
+
+        // CSS from the entrypoint itself
+        if (isset($this->manifest[$entrypoint]["css"])) {
+            foreach ($this->manifest[$entrypoint]["css"] as $style) {
+                $styles[] = [
                     "hash" => $hash ? $this->getFileHash($style) : null,
                     "url"  => $this->getPath($style)
-                ] : [];
-            }, $this->manifest[$entrypoint]["css"], [$hash])
-        );
+                ];
+            }
+        }
+
+        // CSS from imported chunks (e.g. vendor)
+        if (isset($this->manifest[$entrypoint]["imports"])) {
+            foreach ($this->manifest[$entrypoint]["imports"] as $import) {
+                if (isset($this->manifest[$import]["css"])) {
+                    foreach ($this->manifest[$import]["css"] as $style) {
+                        $styles[] = [
+                            "hash" => $hash ? $this->getFileHash($style) : null,
+                            "url"  => $this->getPath($style)
+                        ];
+                    }
+                }
+            }
+        }
+
+        return $styles;
     }
 
     /**
@@ -146,3 +178,4 @@ class ManifestParser
         return $this->baseUri . "/" . $relativePath;
     }
 }
+

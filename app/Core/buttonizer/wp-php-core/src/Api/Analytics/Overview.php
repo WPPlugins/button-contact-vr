@@ -1,25 +1,24 @@
 <?php
-/*
- * SOFTWARE LICENSE INFORMATION
+/**
+ * Analytics Overview API endpoint.
  *
- * Copyright (c) 2017 Buttonizer, all rights reserved.
+ * Retrieves analytics graph data from the Buttonizer cloud API.
  *
- * This file is part of Buttonizer
+ * @package BZContactButton\Core\Api\Analytics
  *
- * For detailed information regarding to the licensing of
- * this software, please review the license.txt or visit:
- * https://buttonizer.pro/license/
+ * @license proprietary
+ * Modified by buttonizer on 18-June-2026 using {@see https://github.com/BrianHenryIE/strauss}.
  */
 
-namespace BZContactButton\Api\Analytics;
+namespace BZContactButton\Core\Api\Analytics;
 
-use BZContactButton\Utils\ApiRequest;
-use BZContactButton\Utils\PermissionCheck;
+use BZContactButton\Core\PluginConfig;
+use BZContactButton\Core\Utils\ApiRequest;
+use BZContactButton\Core\Utils\PermissionCheck;
 
 /**
  * Analytics API
  *
- * @endpoint /wp-json/bz_contact_button/analytics/overview
  * @methods POST
  */
 class Overview
@@ -29,7 +28,7 @@ class Overview
      */
     public function registerRoute()
     {
-        register_rest_route('bz_contact_button', '/analytics/overview', [
+        register_rest_route(PluginConfig::name(), '/analytics/overview', [
             [
                 'methods'  => ['POST'],
                 'args' => [
@@ -74,3 +73,4 @@ class Overview
         ];
     }
 }
+

@@ -1,28 +1,28 @@
 <?php
-/*
- * SOFTWARE LICENSE INFORMATION
+/**
+ * Connect API endpoint.
  *
- * Copyright (c) 2017 Buttonizer, all rights reserved.
+ * Connects the site to the Buttonizer cloud API by exchanging an
+ * authorization key for an external access token.
  *
- * This file is part of Buttonizer
+ * @package BZContactButton\Core\Api\Connection
  *
- * For detailed information regarding to the licensing of
- * this software, please review the license.txt or visit:
- * https://buttonizer.pro/license/
+ * @license proprietary
+ * Modified by buttonizer on 18-June-2026 using {@see https://github.com/BrianHenryIE/strauss}.
  */
 
-namespace BZContactButton\Api\Connection;
+namespace BZContactButton\Core\Api\Connection;
 
-use BZContactButton\Utils\ApiRequest;
-use BZContactButton\Utils\Account;
-use BZContactButton\Utils\PermissionCheck;
-use BZContactButton\Utils\Settings;
+use BZContactButton\Core\PluginConfig;
+use BZContactButton\Core\Utils\ApiRequest;
+use BZContactButton\Core\Utils\Account;
+use BZContactButton\Core\Utils\PermissionCheck;
+use BZContactButton\Core\Utils\Settings;
 
 /**
  * Connect API
  * Invalidates External Access Token and removes data
  *
- * @endpoint /wp-json/bz_contact_button/connect
  * @methods POST
  */
 class Connect
@@ -32,7 +32,7 @@ class Connect
      */
     public function registerRoute()
     {
-        register_rest_route('bz_contact_button', '/connect', [
+        register_rest_route(PluginConfig::name(), '/connect', [
             [
                 'methods'  => ['POST'],
                 'args' => [
@@ -106,3 +106,4 @@ class Connect
         ];
     }
 }
+

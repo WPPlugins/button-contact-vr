@@ -1,27 +1,26 @@
 <?php
-/*
- * SOFTWARE LICENSE INFORMATION
+/**
+ * Sync API endpoint.
  *
- * Copyright (c) 2017 Buttonizer, all rights reserved.
+ * Synchronizes site data with the Buttonizer cloud API.
  *
- * This file is part of Buttonizer
+ * @package BZContactButton\Core\Api\Connection
  *
- * For detailed information regarding to the licensing of
- * this software, please review the license.txt or visit:
- * https://buttonizer.pro/license/
+ * @license proprietary
+ * Modified by buttonizer on 18-June-2026 using {@see https://github.com/BrianHenryIE/strauss}.
  */
 
-namespace BZContactButton\Api\Connection;
+namespace BZContactButton\Core\Api\Connection;
 
-use BZContactButton\Utils\ApiRequest;
-use BZContactButton\Utils\Account;
-use BZContactButton\Utils\PermissionCheck;
-use BZContactButton\Utils\Settings;
+use BZContactButton\Core\PluginConfig;
+use BZContactButton\Core\Utils\ApiRequest;
+use BZContactButton\Core\Utils\Account;
+use BZContactButton\Core\Utils\PermissionCheck;
+use BZContactButton\Core\Utils\Settings;
 
 /**
  * Sync API
  *
- * @endpoint /wp-json/bz_contact_button/sync
  * @methods POST
  */
 class Sync
@@ -31,7 +30,7 @@ class Sync
      */
     public function registerRoute()
     {
-        register_rest_route('bz_contact_button', '/sync', [
+        register_rest_route(PluginConfig::name(), '/sync', [
             [
                 'methods'  => ['POST'],
                 'args' => [
@@ -79,3 +78,4 @@ class Sync
         ];
     }
 }
+

@@ -1,19 +1,18 @@
 <?php
-/*
- * SOFTWARE LICENSE INFORMATION
+/**
+ * Buttonizer API request handler.
  *
- * Copyright (c) 2017 Buttonizer, all rights reserved.
+ * Handles external API communication, token management, and error handling.
  *
- * This file is part of Buttonizer
+ * @package BZContactButton\Core\Utils
  *
- * For detailed information regarding to the licensing of
- * this software, please review the license.txt or visit:
- * https://buttonizer.pro/license/
+ * @license proprietary
+ * Modified by buttonizer on 18-June-2026 using {@see https://github.com/BrianHenryIE/strauss}.
  */
 
-namespace BZContactButton\Utils;
+namespace BZContactButton\Core\Utils;
 
-use BZContactButton\Utils\Settings;
+use BZContactButton\Core\PluginConfig;
 
 class ApiRequest
 {
@@ -31,15 +30,17 @@ class ApiRequest
      */
     public static function saveApiToken(string $token)
     {
+        $name = PluginConfig::name();
+
         // Temporary save token if we need it later on
         self::$token = $token;
 
         // Save site connection token
-        register_setting(BZ_CONTACT_BUTTON_NAME,  BZ_CONTACT_BUTTON_NAME . '_site_connection', [
+        register_setting($name, $name . '_site_connection', [
             'type' => 'string',
             'sanitize_callback' => 'sanitize_text_field'
         ]);
-        update_option(BZ_CONTACT_BUTTON_NAME . '_site_connection', $token);
+        update_option($name . '_site_connection', $token);
 
         Settings::setSetting('token_expiration', new \DateTime("+5 month"), true);
     }
@@ -54,27 +55,29 @@ class ApiRequest
     {
         if (self::$token) return self::$token;
 
+        $name = PluginConfig::name();
+
         // Connect Site ID
-        $token = get_option(BZ_CONTACT_BUTTON_NAME . '_site_connection');
+        $token = get_option($name . '_site_connection');
 
         // Token not available. Get from transient instead
         if (!$token) {
-            $token = get_transient(BZ_CONTACT_BUTTON_NAME . '_site_connection');
+            $token = get_transient($name . '_site_connection');
 
             // Save transient token in option and remove transient
             if (!$token) {
                 return false;
             }
 
-            register_setting(BZ_CONTACT_BUTTON_NAME,  BZ_CONTACT_BUTTON_NAME . '_site_connection', [
+            register_setting($name, $name . '_site_connection', [
                 'type' => 'string',
                 'sanitize_callback' => 'sanitize_text_field'
             ]);
-            update_option(BZ_CONTACT_BUTTON_NAME . '_site_connection', $token);
+            update_option($name . '_site_connection', $token);
 
             Settings::setSetting('token_expiration', new \DateTime("+1 month"), true);
 
-            delete_transient(BZ_CONTACT_BUTTON_NAME . '_site_connection');
+            delete_transient($name . '_site_connection');
         }
 
         // Temporary save token if we need it later on
@@ -86,20 +89,20 @@ class ApiRequest
     /**
      * Delete stored API External Access Token
      *
-     * @return boolean If the key was removed or not
+     * @return void
      */
     public static function deleteApiToken()
     {
+        $name = PluginConfig::name();
+
         // Remove token from cache
         self::$token = null;
 
         // Delete site connection token in options
-        delete_option(BZ_CONTACT_BUTTON_NAME . '_site_connection');
+        delete_option($name . '_site_connection');
 
         // Delete site connection token
-        delete_transient(BZ_CONTACT_BUTTON_NAME . '_site_connection');
-
-        return;
+        delete_transient($name . '_site_connection');
     }
 
     /**
@@ -142,11 +145,11 @@ class ApiRequest
         $args = [
             'body' => $body,
             'headers' => $headers,
-            "timeout" => defined("BZ_CONTACT_BUTTON_API_TIMEOUT") ? BZ_CONTACT_BUTTON_API_TIMEOUT : 20
+            "timeout" => PluginConfig::get('api_timeout', 20)
         ];
 
         // Execute
-        $response = wp_remote_post(BZ_CONTACT_BUTTON_API_URI . ($withAuthorization ? '/external' : '') . $path, $args);
+        $response = wp_remote_post(PluginConfig::apiUri() . ($withAuthorization ? '/external' : '') . $path, $args);
 
         // Get status
         $status = wp_remote_retrieve_response_code($response);
@@ -229,3 +232,4 @@ class ApiRequest
         return true;
     }
 }
+

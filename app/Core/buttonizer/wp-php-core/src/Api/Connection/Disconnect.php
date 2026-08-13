@@ -1,29 +1,28 @@
 <?php
-/*
- * SOFTWARE LICENSE INFORMATION
+/**
+ * Disconnect API endpoint.
  *
- * Copyright (c) 2017 Buttonizer, all rights reserved.
+ * Invalidates the external access token and removes site connection data.
  *
- * This file is part of Buttonizer
+ * @package BZContactButton\Core\Api\Connection
  *
- * For detailed information regarding to the licensing of
- * this software, please review the license.txt or visit:
- * https://buttonizer.pro/license/
+ * @license proprietary
+ * Modified by buttonizer on 18-June-2026 using {@see https://github.com/BrianHenryIE/strauss}.
  */
 
-namespace BZContactButton\Api\Connection;
+namespace BZContactButton\Core\Api\Connection;
 
-use BZContactButton\Utils\ApiRequest;
-use BZContactButton\Utils\Account;
-use BZContactButton\Utils\PermissionCheck;
-use BZContactButton\Utils\Settings;
-use BZContactButton\Utils\SiblingPlugins;
+use BZContactButton\Core\PluginConfig;
+use BZContactButton\Core\Utils\ApiRequest;
+use BZContactButton\Core\Utils\Account;
+use BZContactButton\Core\Utils\PermissionCheck;
+use BZContactButton\Core\Utils\Settings;
+use BZContactButton\Core\Utils\SiblingPlugins;
 
 /**
  * Disconnect API
  * Invalidates External Access Token and removes data
  *
- * @endpoint /wp-json/bz_contact_button/disconnect
  * @methods POST
  */
 class Disconnect
@@ -35,7 +34,7 @@ class Disconnect
      */
     public function registerRoute()
     {
-        register_rest_route('bz_contact_button', '/disconnect', [
+        register_rest_route(PluginConfig::name(), '/disconnect', [
             [
                 'methods'  => ['POST'],
                 'args' => [
@@ -97,3 +96,4 @@ class Disconnect
         ];
     }
 }
+

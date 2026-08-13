@@ -1,17 +1,17 @@
 <?php
-/*
- * SOFTWARE LICENSE INFORMATION
+/**
+ * Permission check utility.
  *
- * Copyright (c) 2017 Buttonizer, all rights reserved.
+ * Determines if the current user has permission to access
+ * the plugin's admin features.
  *
- * This file is part of Buttonizer
+ * @package BZContactButton\Core\Utils
  *
- * For detailed information regarding to the licensing of
- * this software, please review the license.txt or visit:
- * https://buttonizer.pro/license/
+ * @license proprietary
+ * Modified by buttonizer on 18-June-2026 using {@see https://github.com/BrianHenryIE/strauss}.
  */
 
-namespace BZContactButton\Utils;
+namespace BZContactButton\Core\Utils;
 
 class PermissionCheck
 {
@@ -19,7 +19,7 @@ class PermissionCheck
     private static $cachedUserPermissions = null;
 
     /**
-     * Does the user have access to Buttonizer?
+     * Does the user have access to the plugin?
      */
     public static function hasPermission($adminOnly = false)
     {
@@ -57,7 +57,7 @@ class PermissionCheck
     }
 
     /**
-     *
+     * Get the current user's roles.
      */
     public static function getUserRoles()
     {
@@ -74,3 +74,4 @@ class PermissionCheck
         return self::$cachedUserPermissions;
     }
 }
+

@@ -1,41 +1,26 @@
 <?php
-/*
- * SOFTWARE LICENSE INFORMATION
- *
- * Copyright (c) 2017 Buttonizer, all rights reserved.
- *
- * This file is part of Buttonizer
- *
- * For detailed information regarding to the licensing of
- * this software, please review the license.txt or visit:
- * https://buttonizer.pro/license/
- */
-
-namespace BZContactButton\Utils;
-
 /**
+ * Sibling plugin connection sharing.
+ *
  * Detects other Buttonizer plugins and allows sharing connection data.
  * This avoids requiring the user to sign up again if they already
  * connected through another Buttonizer plugin on the same site.
+ *
+ * The list of siblings is provided via PluginConfig::siblings() so each
+ * plugin only knows about the OTHER plugins, not itself.
+ *
+ * @package BZContactButton\Core\Utils
+ *
+ * @license proprietary
+ * Modified by buttonizer on 18-June-2026 using {@see https://github.com/BrianHenryIE/strauss}.
  */
+
+namespace BZContactButton\Core\Utils;
+
+use BZContactButton\Core\PluginConfig;
+
 class SiblingPlugins
 {
-    /**
-     * Known sibling Buttonizer plugins with their option prefixes.
-     */
-    private static $siblings = [
-        'buttonizer' => [
-            'token_option'    => 'buttonizer_site_connection',
-            'settings_option' => 'buttonizer_settings',
-            'account_option'  => 'buttonizer_account',
-        ],
-        'bz_social_feeds' => [
-            'token_option'    => 'bz_social_feeds_site_connection',
-            'settings_option' => 'bz_social_feeds_settings',
-            'account_option'  => 'bz_social_feeds_account',
-        ],
-    ];
-
     /**
      * Find a sibling plugin that has an active Buttonizer connection.
      *
@@ -43,7 +28,7 @@ class SiblingPlugins
      */
     public static function findConnectedSibling(): ?array
     {
-        foreach (self::$siblings as $name => $options) {
+        foreach (PluginConfig::siblings() as $name => $options) {
             $settings = get_option($options['settings_option'], []);
 
             // Check if the sibling has finished setup
@@ -73,7 +58,7 @@ class SiblingPlugins
     }
 
     /**
-     * Copy connection data from a sibling plugin into this plugin (Button Contact).
+     * Copy connection data from a sibling plugin into this plugin.
      * This replicates what Connect.php does after a successful signup, but using
      * data from an already-connected sibling.
      *
@@ -104,7 +89,7 @@ class SiblingPlugins
         $account = $sibling['account'];
 
         if (!empty($account)) {
-            update_option(BZ_CONTACT_BUTTON_NAME . '_account', $account);
+            update_option(PluginConfig::name() . '_account', $account);
         }
 
         return true;
@@ -118,7 +103,7 @@ class SiblingPlugins
      */
     public static function disconnectAllSiblings(): void
     {
-        foreach (self::$siblings as $name => $options) {
+        foreach (PluginConfig::siblings() as $name => $options) {
             $settings = get_option($options['settings_option'], []);
 
             // Only disconnect siblings that are actually connected
@@ -141,3 +126,4 @@ class SiblingPlugins
         }
     }
 }
+

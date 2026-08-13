@@ -1,17 +1,16 @@
 <?php
-/*
- * SOFTWARE LICENSE INFORMATION
+/**
+ * Editor language helper.
  *
- * Copyright (c) 2017 Buttonizer, all rights reserved.
+ * Maps WordPress locale to the Buttonizer editor language code.
  *
- * This file is part of Buttonizer
+ * @package BZContactButton\Core\Utils
  *
- * For detailed information regarding to the licensing of
- * this software, please review the license.txt or visit:
- * https://buttonizer.pro/license/
+ * @license proprietary
+ * Modified by buttonizer on 18-June-2026 using {@see https://github.com/BrianHenryIE/strauss}.
  */
 
-namespace BZContactButton\Utils;
+namespace BZContactButton\Core\Utils;
 
 class Editor
 {
@@ -42,3 +41,4 @@ class Editor
         }
     }
 }
+

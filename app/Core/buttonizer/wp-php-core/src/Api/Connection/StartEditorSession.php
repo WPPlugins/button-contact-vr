@@ -1,26 +1,25 @@
 <?php
-/*
- * SOFTWARE LICENSE INFORMATION
+/**
+ * Start Editor Session API endpoint.
  *
- * Copyright (c) 2017 Buttonizer, all rights reserved.
+ * Creates an editor session via the Buttonizer cloud API.
  *
- * This file is part of Buttonizer
+ * @package BZContactButton\Core\Api\Connection
  *
- * For detailed information regarding to the licensing of
- * this software, please review the license.txt or visit:
- * https://buttonizer.pro/license/
+ * @license proprietary
+ * Modified by buttonizer on 18-June-2026 using {@see https://github.com/BrianHenryIE/strauss}.
  */
 
-namespace BZContactButton\Api\Connection;
+namespace BZContactButton\Core\Api\Connection;
 
-use BZContactButton\Utils\ApiRequest;
-use BZContactButton\Utils\PermissionCheck;
+use BZContactButton\Core\PluginConfig;
+use BZContactButton\Core\Utils\ApiRequest;
+use BZContactButton\Core\Utils\PermissionCheck;
 
 /**
  * Start Editor Session API
  * Creates an editor session
  *
- * @endpoint /wp-json/bz_contact_button/editor_start_session
  * @methods POST
  */
 class StartEditorSession
@@ -30,7 +29,7 @@ class StartEditorSession
      */
     public function registerRoute()
     {
-        register_rest_route('bz_contact_button', '/editor_start_session', [
+        register_rest_route(PluginConfig::name(), '/editor_start_session', [
             [
                 'methods'  => ['POST'],
                 'args' => [
@@ -65,3 +64,4 @@ class StartEditorSession
         return $result;
     }
 }
+
